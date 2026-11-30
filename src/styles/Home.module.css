@@ -1,4 +1,5 @@
 .home {
+  position: relative;
   background-color: black;
   z-index: 1;
   height: 100vh;
@@ -7,6 +8,49 @@
   flex-direction: row;
   justify-content: stretch;
   gap: 0;
+}
+
+.musicToggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border: 2px solid transparent;
+  border-image: linear-gradient(
+    to bottom right,
+    #b827fc 0%,
+    #2c90fc 25%,
+    #b8fd33 50%,
+    #fec837 75%,
+    #fd1892 100%
+  );
+  border-image-slice: 1;
+  color: #161616;
+  padding: 0;
+  cursor: pointer;
+}
+
+.musicToggleIcon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  filter: brightness(0);
+  position: relative;
+  top: 0;
+}
+
+@media (max-width: 600px) {
+  .musicToggle {
+    top: 12px;
+    right: 12px;
+  }
 }
 
 .section {
@@ -82,6 +126,10 @@
   filter: brightness(50);
 }
 
+.background:hover + .section19Logo {
+  filter: brightness(50);
+}
+
 
 .section.expanded .centerLogo,
 .section.expanded .rightLogo,
@@ -89,10 +137,23 @@
   filter: brightness(50);
 }
 
+.section.expanded .centerLogo,
+.section.expanded .rightLogo,
+.sectionLarge.expanded .section19Logo {
+  filter: brightness(50);
+}
+
 .section.expanded .leftLogo:hover,
 .section.expanded .centerLogo:hover,
 .section.expanded .rightLogo:hover,
 .sectionLarge.expanded .section4Logo:hover {
+  filter: brightness(1.2);
+}
+
+.section.expanded .leftLogo:hover,
+.section.expanded .centerLogo:hover,
+.section.expanded .rightLogo:hover,
+.sectionLarge.expanded .section19Logo:hover {
   filter: brightness(1.2);
 }
 
@@ -140,7 +201,7 @@
 .section4Logo {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: 45%;
   transform: translate(-50%, -50%);
   width: 150px;
   height: auto;
@@ -148,39 +209,15 @@
   transition: all 0.2s ease-in-out;
 }
 
-.buttonGroup {
+.section19Logo {
   position: absolute;
-  top: 55%;
+  top: 50%;
   left: 50%;
-  transform: translate(-50%, 100%);
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  pointer-events: auto;
-  opacity: 0;
-  transition: opacity 0.3s ease-in-out;
-}
-
-.buttonGroup.visible {
-  opacity: 1;
-}
-
-.modeButton {
-  padding: 10px 20px;
-  background-color: rgba(0, 0, 0, 0.7);
-  color: white;
-  border: 2px solid #888;
-  border-radius: 4px;
-  font-size: 16px;
-  cursor: pointer;
-  pointer-events: all;
+  transform: translate(-50%, -50%);
+  width: 150px;
+  height: auto;
+  pointer-events: none;
   transition: all 0.2s ease-in-out;
-  white-space: nowrap;
-}
-
-.modeButton:hover {
-  background-color: rgba(0, 0, 0, 0.9);
-  border-color: #ccc;
 }
 
 .container {
@@ -210,7 +247,7 @@
 }
 
 .set14Badge,
-.set10Badge, .set15Badge, .set16Badge {
+.set10Badge, .set15Badge, .set16Badge, .set19Badge {
   position: absolute !important;
   top: 35% !important;
   left: 50% !important;
@@ -244,6 +281,14 @@
 .set16Badge {
   border: 2px solid#955f19;
   background-color: #955f19;
+  left: 45% !important;
+    transform: translate(-50%, -50%) !important;
+
+}
+
+.set19Badge {
+  border: 2px solid#a485df;
+  background-color: #a485df;
     transform: translate(-50%, -50%) !important;
 
 }

@@ -5,6 +5,7 @@ import remixStyles from "@/styles/BoardUnitCard.module.css";
 import cyberStyles from "@/styles/cybercity/BoardUnitCard.module.css";
 import koStyles from "@/styles/ko-coliseum/BoardUnitCard.module.css";
 import llStyles from "@/styles/lore-and-legends/BoardUnitCard.module.css";
+import ptStyles from "@/styles/prismatic-tour/BoardUnitCard.module.css";
 import { traits as traitData } from "../data/remix-rumble/traits";
 import { useGame } from "../context/GameContext";
 
@@ -27,6 +28,8 @@ export default function BoardUnitCard({ unit }) {
     styles = koStyles;
   } else if (setKey === '16') {
     styles = llStyles;
+  } else if (setKey === '19') {
+    styles = ptStyles;
   } else {
     styles = remixStyles;
   }

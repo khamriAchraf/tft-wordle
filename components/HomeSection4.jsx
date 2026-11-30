@@ -1,10 +1,9 @@
 import React from 'react'
-import Link from "next/link";
 import styles from "@/styles/Home.module.css";
 import { Badge } from '@mantine/core';
 
 
-const HomeSection4 = ({ isExpanded, onClick }) => {
+const HomeSection4 = ({ onClick }) => {
 
     return (
         <div onClick={onClick} style={{ width: '100%', height: '100%', position: 'relative' }}>
@@ -20,14 +19,6 @@ const HomeSection4 = ({ isExpanded, onClick }) => {
                 src="/images/set-16-logo.png"
                 alt=""
             />
-            <div className={`${styles.buttonGroup} ${isExpanded ? styles.visible : ''}`} onClick={(e) => e.stopPropagation()}>
-                <Link href="/lore-and-legends">
-                    <button className={styles.modeButton}>Daily</button>
-                </Link>
-                <Link href="/lore-and-legends/levels">
-                    <button className={styles.modeButton}>All Levels</button>
-                </Link>
-            </div>
         </div>
     )
 }

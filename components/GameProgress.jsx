@@ -6,11 +6,13 @@ import TraitProgress from "./TraitProgress";
 import traitsRemix from "../data/remix-rumble/traits";
 import traitsCyber from "../data/cybercity/traits";
 import traitsKo from "../data/ko-coliseum/traits";
-import  traitsLl from "../data/lore-and-legends/traits";
+import traitsLl from "../data/lore-and-legends/traits";
+import traitsPt from "../data/prismatic-tour/traits";
 import remixStyles from "@/styles/GameProgress.module.css";
 import cyberStyles from "@/styles/cybercity/GameProgress.module.css";
 import koStyles from "@/styles/ko-coliseum/GameProgress.module.css";
 import llStyles from "@/styles/lore-and-legends/GameProgress.module.css";
+import ptStyles from "@/styles/prismatic-tour/BoardUnitCard.module.css";
 
 const tierOrder = {
   prismatic: 0,
@@ -43,6 +45,9 @@ export default function GameProgress() {
   } else if (setKey === "16") {
     styles = llStyles;
     traitData = traitsLl;
+  } else if (setKey === "19") {
+    styles = ptStyles;
+    traitData = traitsPt;
   } else {
     styles = remixStyles;
     traitData = traitsRemix;
@@ -96,7 +101,7 @@ export default function GameProgress() {
     return acc;
   }, {});
 
-  const supportedCosts = setKey=='16' ? [1,2,3,4,5,7] : [1,2,3,4,5]
+  const supportedCosts = ['16', '19'].includes(setKey) ? [1,2,3,4,5,7] : [1,2,3,4,5]
 
   return (
     <div className={styles.gameContainer}>

@@ -1,5 +1,5 @@
 // src/context/GameContext.jsx
-import React, { createContext, useContext, useState, useMemo } from "react";
+import React, { createContext, useContext, useState, useMemo, useEffect } from "react";
 
 import unitsRemix from "../data/remix-rumble/units";
 import traitsRemix from "../data/remix-rumble/traits";
@@ -17,11 +17,16 @@ import unitsLl from "../data/lore-and-legends/units";
 import traitsLl from "../data/lore-and-legends/traits";
 import compsLl from "../data/lore-and-legends/comps";
 
+import unitsPt from "../data/prismatic-tour/units";
+import traitsPt from "../data/prismatic-tour/traits";
+import compsPt from "../data/prismatic-tour/comps";
+
 import { useBoard } from "./BoardContext";
+import { markLevelSolved } from "../utils/levelProgress";
 
 const GameContext = createContext();
 
-export function GameProvider({ setKey, mode, children }) {
+export function GameProvider({ setKey, mode, levelNumber, children }) {
   let units = [];
   let traitData = [];
   let comps = [];
@@ -41,7 +46,12 @@ export function GameProvider({ setKey, mode, children }) {
     units = unitsLl;
     traitData = traitsLl;
     comps = compsLl;
+  } else if (setKey === "19") {
+    units = unitsPt;
+    traitData = traitsPt;
+    comps = compsPt;
   }
+
   // pull in current board state
   const { team, headliner, clearBoard } = useBoard();
 
@@ -49,6 +59,9 @@ export function GameProvider({ setKey, mode, children }) {
 
   // choose initial composition
   const [composition, setComposition] = useState(() => {
+    if (mode === "level") {
+      return comps[levelNumber - 1];
+    }
     if (mode === "endless") {
       clearBoard();
       return getRandomComp();
@@ -105,6 +118,16 @@ export function GameProvider({ setKey, mode, children }) {
     }
     return true;
   }, [team, headliner, composition]);
+
+  useEffect(() => {
+    if (mode !== "level" || !isSolved) return;
+
+    try {
+      markLevelSolved(setKey, levelNumber);
+    } catch (error) {
+      console.error("Unable to save solved level progress.", error);
+    }
+  }, [isSolved, levelNumber, mode, setKey]);
   
   // target trait totals
   const compositionActiveTraits = useMemo(() => {

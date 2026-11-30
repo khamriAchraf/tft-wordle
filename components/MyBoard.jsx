@@ -6,6 +6,7 @@ import remixStyles from "@/styles/MyBoard.module.css";
 import cyberStyles from "@/styles/cybercity/MyBoard.module.css";
 import koStyles from "@/styles/ko-coliseum/MyBoard.module.css";
 import llStyles from "@/styles/lore-and-legends/MyBoard.module.css";
+import ptStyles from "@/styles/prismatic-tour/MyBoard.module.css";
 import { useGame } from "../context/GameContext";
 import { Text } from "@mantine/core";
 import { GiBroom } from "react-icons/gi";
@@ -15,6 +16,7 @@ import { IoStatsChartSharp } from "react-icons/io5";
 import { IoMdHelpCircle } from "react-icons/io";
 import { IoMdSettings } from "react-icons/io";
 import { MdClearAll, MdOutlineRefresh } from "react-icons/md";
+import MusicToggle from "./MusicToggle";
 
 export default function MyBoard({ setHasAlerted }) {
   const { team, removeUnit, mistakes, clearBoard, toggleHardMode, setKey } =
@@ -27,6 +29,8 @@ export default function MyBoard({ setHasAlerted }) {
     styles = koStyles;
   } else if (setKey === "16") {
     styles = llStyles;
+  } else if (setKey === "19") {
+    styles = ptStyles;
   } else {
     styles = remixStyles;
   }
@@ -66,7 +70,17 @@ export default function MyBoard({ setHasAlerted }) {
           </div>
         )}
 
+        <img
+          className={styles.setLogo}
+          src={`/images/set-${setKey}-logo.png`}
+          alt=""
+        />
+
         <div className={styles.appControls}>
+          <MusicToggle
+            buttonClassName={styles.clear}
+            iconClassName={styles.clearIcon}
+          />
           <button
             className={styles.clear}
             onClick={() =>

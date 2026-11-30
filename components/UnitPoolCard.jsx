@@ -5,6 +5,7 @@ import remixStyles from "@/styles/UnitPoolCard.module.css";
 import cyberStyles from "@/styles/cybercity/UnitPoolCard.module.css";
 import koStyles from "@/styles/ko-coliseum/UnitPoolCard.module.css";
 import llStyles from "@/styles/lore-and-legends/UnitPoolCard.module.css";
+import ptStyles from "@/styles/prismatic-tour/UnitPoolCard.module.css";
 
 const costBorderColors = {
   1: "#acacac",
@@ -24,6 +25,8 @@ export default function UnitPoolCard({ unit }) {
     styles = koStyles;
   } else if (setKey === "16") {
     styles = llStyles;
+  } else if (setKey === "19") {
+    styles = ptStyles;
   } else {
     styles = remixStyles;
   }
@@ -58,7 +61,7 @@ export default function UnitPoolCard({ unit }) {
       )}/hud/tft15_${formatUnitName(unit.name)}_square.tft_set15.png`;
       return url;
     }
-    if (setKey === "16") {
+    if (setKey === "16" || setKey === "19") {
       let url = `/images/units/squares/TFT${setKey}_${unit.name
         .replace(" ", "")
         .replace(" ", "")

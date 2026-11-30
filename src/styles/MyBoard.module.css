@@ -21,6 +21,14 @@
   gap: 16px;
 }
 
+.setLogo {
+  display: block;
+  height: 55px;
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
 .appControls {
   display: flex;
   flex-direction: row;

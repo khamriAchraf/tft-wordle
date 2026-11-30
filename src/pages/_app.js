@@ -10,6 +10,7 @@ import Stats from "../../modals/Stats";
 import { useEffect, useState } from "react";
 import Head from "next/head";
 import Settings from "../../modals/Settings";
+import { MusicProvider } from "../../context/MusicContext";
 
 const theme = createTheme({
 });
@@ -69,8 +70,9 @@ export default function App({ Component, pageProps }) {
             modals={{ welcome: Welcome, endGame: EndGame, stats: Stats, settings: Settings }}
             modalProps={{ centered: true }}
           >
-
-            <Component {...pageProps} />
+            <MusicProvider>
+              <Component {...pageProps} />
+            </MusicProvider>
           </ModalsProvider>
         </MantineProvider>
       </div>

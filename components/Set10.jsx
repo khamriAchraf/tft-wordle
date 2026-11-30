@@ -55,7 +55,7 @@ export default function Set10() {
     if (
       isSolved &&
       ((mode === "daily" && !solvedToday) ||
-        (mode === "endless" && !hasAlerted))
+        ((mode === "endless" || mode === "level") && !hasAlerted))
     ) {
       alertedRef.current = true;
       let rating;

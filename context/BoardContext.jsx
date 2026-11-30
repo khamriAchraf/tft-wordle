@@ -18,6 +18,9 @@ import traitsKo from "../data/ko-coliseum/traits";
 import unitsLl from "../data/lore-and-legends/units";
 import traitsLl from "../data/lore-and-legends/traits";
 
+import unitsPt from "../data/prismatic-tour/units";
+import traitsPt from "../data/prismatic-tour/traits";
+
 const BoardContext = createContext();
 
 export function BoardProvider({ setKey = "10", mode = "daily", children }) {
@@ -35,6 +38,9 @@ export function BoardProvider({ setKey = "10", mode = "daily", children }) {
   } else if (setKey === "16") {
     units = unitsLl;
     traitData = traitsLl;
+  } else if (setKey === "19") {
+    units = unitsPt;
+    traitData = traitsPt;
   }
   
   const today = new Date();
@@ -48,7 +54,7 @@ export function BoardProvider({ setKey = "10", mode = "daily", children }) {
 
   const [team, setTeam] = useState(() => {
     if (typeof window === "undefined") return [];
-    if (!solvedToday) return [];
+    if (mode !== "daily" || !solvedToday) return [];
     const raw = localStorage.getItem(`${setKey}_todayBoard_${dateKey}`);
     if (!raw) return [];
     try {
@@ -62,7 +68,7 @@ export function BoardProvider({ setKey = "10", mode = "daily", children }) {
   });
   const [headliner, setHeadliner] = useState(() => {
     if (typeof window === "undefined") return null;
-    if (!solvedToday) return null;
+    if (mode !== "daily" || !solvedToday) return null;
     const raw = localStorage.getItem(`${setKey}_todayBoard_${dateKey}`);
     if (!raw) return null;
     try {

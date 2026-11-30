@@ -1,10 +1,9 @@
 import React from 'react'
-import Link from "next/link";
 import styles from "@/styles/Home.module.css";
-import { Badge, Text } from '@mantine/core';
+import { Badge } from '@mantine/core';
 
 
-const HomeRight = ({ isExpanded, onClick }) => {
+const HomeRight = ({ onClick }) => {
 
     return (
         <div onClick={onClick} style={{ width: '100%', height: '100%', position: 'relative' }}>
@@ -20,14 +19,6 @@ const HomeRight = ({ isExpanded, onClick }) => {
                 src="/images/set-10-logo.png"
                 alt=""
             />
-            <div className={`${styles.buttonGroup} ${isExpanded ? styles.visible : ''}`} onClick={(e) => e.stopPropagation()}>
-                <Link href="/remix-rumble">
-                    <button className={styles.modeButton}>Daily</button>
-                </Link>
-                <Link href="/remix-rumble/levels">
-                    <button className={styles.modeButton}>All Levels</button>
-                </Link>
-            </div>
         </div>
     )
 }
