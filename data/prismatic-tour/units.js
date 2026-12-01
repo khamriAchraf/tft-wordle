@@ -652,12 +652,20 @@ const units = [
     ]
   },
   {
-    "id": "akali",
+    "id": "Akali_TrueDamage",
     "name": "Akali",
     "cost": 5,
     "traits": [
       "truedamage",
       "freestyle"
+    ]
+  },
+    {
+    "id": "AkaliKDA",
+    "name": "Akali",
+    "cost": 5,
+    "traits": [
+      "kda",
     ]
   },
   {

@@ -34,12 +34,12 @@ export default function BoardUnitCard({ unit }) {
     styles = remixStyles;
   }
   const { composition } = useGame();
-  const { cost, name } = unit;
+  const { cost, name, id } = unit;
   const bgColor = costColors[cost] || "#000";
   // Full unit image filename in public folder
-  const imgFilename = `images/units/TFT${setKey}_${name
+  const imgFilename = `images/units/TFT${setKey}_${id
     .replace(" ", "").replace(" ","")
-    .replace("'", "")}.TFT_Set${setKey}.png`;
+    .replace("'", "")}.TFT_Set${setKey}.webp`;
 
   return (
     <div

@@ -95,7 +95,7 @@ export function GameProvider({ setKey, mode, levelNumber, children }) {
     
     composition.units.forEach((uid) => {
       const u = units.find((x) => x.id === uid);
-      if (u) dist[u.cost] += 1;
+      if (u) dist[u.cost] = (dist[u.cost] || 0) + 1;
     });
     return dist;
   }, [composition, units]);

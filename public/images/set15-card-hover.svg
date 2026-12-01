@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="600" height="800">
+<defs>
+ <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45cff"/><stop offset=".5" stop-color="#ff4fc3"/><stop offset="1" stop-color="#ffc21a"/></linearGradient>
+ <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffff1a"/><stop offset=".6" stop-color="#ffa51f"/><stop offset="1" stop-color="#ff4fc3"/></linearGradient>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<style>
+ .zap{animation:zap .9s steps(2,jump-none) infinite}
+ .win{animation:win 1.6s ease-in-out infinite alternate}
+ .spin{transform-origin:186px 160px;animation:spin 9s linear infinite}
+ .pop{transform-origin:62px 62px;animation:pop .6s ease-in-out infinite alternate}
+ @keyframes zap{from{opacity:.55}to{opacity:1}}
+ @keyframes win{from{opacity:.35}to{opacity:1}}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ @keyframes pop{to{transform:scale(1.12)}}
+ @media (prefers-reduced-motion:reduce){.zap,.win,.spin,.pop{animation:none}}
+</style>
+<g fill="none" stroke="#ffff1a" stroke-width="16" filter="url(#glow)" opacity=".8"><circle cx="186" cy="160" r="112"/><path d="M40 270Q180 236 320 262V444Q320 460 304 460H56Q40 460 40 444Z"/></g>
+<g stroke-linejoin="round" stroke-linecap="round">
+<!-- portal -->
+<circle cx="186" cy="160" r="112" fill="#150f24" stroke="#17081f" stroke-width="30"/>
+<circle cx="186" cy="160" r="112" fill="none" stroke="url(#ring)" stroke-width="20"/>
+<circle cx="186" cy="160" r="94" fill="none" stroke="#2cf5c8" stroke-width="3"/>
+<circle class="spin" cx="186" cy="160" r="84" fill="none" stroke="#9dff2e" stroke-width="2" stroke-dasharray="26 40" opacity="0.9"/>
+<!-- lightning -->
+<g fill="none" class="zap"><path d="M78 78L108 66L102 86L136 72M70 100L48 150L68 146L40 214L66 204L52 262" stroke="#17081f" stroke-width="14"/><path d="M78 78L108 66L102 86L136 72M70 100L48 150L68 146L40 214L66 204L52 262" stroke="#ffff1a" stroke-width="7"/><path d="M78 78L108 66L102 86L136 72M70 100L48 150L68 146L40 214L66 204L52 262" stroke="#fff" stroke-width="2"/></g>
+<!-- flame sweep -->
+<path d="M268 66C306 78 336 120 338 176C340 214 326 246 300 268C312 232 314 206 306 186C320 188 326 196 330 204C326 160 308 136 290 126C302 124 312 126 322 134C304 98 280 88 258 86Z" fill="url(#fire)" stroke="#17081f" stroke-width="5"/>
+<!-- lower panel -->
+<path d="M40 270Q180 236 320 262V444Q320 460 304 460H56Q40 460 40 444Z" fill="#2a0b3d" stroke="#17081f" stroke-width="6"/>
+<path d="M50 280Q180 248 310 272V442Q310 450 302 450H58Q50 450 50 442Z" fill="none" stroke="#2cf5c8" stroke-width="3"/>
+<!-- banner swoosh -->
+<path d="M24 272C70 232 122 236 178 250C236 264 286 258 338 226C330 256 316 272 298 282L332 278C294 308 236 312 174 294C118 278 70 280 36 304C42 290 42 280 24 272Z" fill="#6b1257" stroke="#17081f" stroke-width="5"/>
+<path d="M52 266C92 246 130 252 176 264C228 278 272 276 308 258" fill="none" stroke="#ff6fd0" stroke-width="4"/>
+<!-- towers -->
+<g transform="rotate(-7 52 420)"><rect x="24" y="360" width="52" height="104" rx="6" fill="#4b1d86" stroke="#17081f" stroke-width="4"/><rect class="win" x="33" y="372" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.17s"/><rect class="win" x="52" y="372" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.67s"/><rect x="33" y="391" width="14" height="11" rx="2" fill="#ffff1a" style="animation-delay:-1.33s"/><rect class="win" x="52" y="391" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.17s"/><rect class="win" x="33" y="410" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.83s"/><rect x="52" y="410" width="14" height="11" rx="2" fill="#ffff1a" style="animation-delay:-1.33s"/><rect class="win" x="33" y="429" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.33s"/><rect class="win" x="52" y="429" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.83s"/></g>
+<g transform="rotate(8 312 400)"><rect x="286" y="316" width="52" height="148" rx="6" fill="#4b1d86" stroke="#17081f" stroke-width="4"/><rect class="win" x="295" y="328" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.33s"/><rect class="win" x="314" y="328" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.83s"/><rect class="win" x="295" y="347" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-1.50s"/><rect class="win" x="314" y="347" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.33s"/><rect x="295" y="366" width="14" height="11" rx="2" fill="#ffff1a" style="animation-delay:-1.00s"/><rect class="win" x="314" y="366" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-1.50s"/><rect class="win" x="295" y="385" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.50s"/><rect x="314" y="385" width="14" height="11" rx="2" fill="#ffff1a" style="animation-delay:-1.00s"/><rect class="win" x="295" y="404" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.00s"/><rect class="win" x="314" y="404" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.50s"/><rect class="win" x="295" y="423" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-1.17s"/><rect class="win" x="314" y="423" width="14" height="11" rx="2" fill="#2cf5c8" style="animation-delay:-0.00s"/><path d="M312 316V292M304 304H320" stroke="#17081f" stroke-width="5" fill="none"/><circle cx="312" cy="290" r="4" fill="#ffff1a"/></g>
+<!-- bolt badge -->
+<g class="pop">
+<path d="M62 20L73 40L96 32L88 54L108 66L86 74L90 98L70 88L56 108L48 86L24 90L36 70L18 54L42 50L40 26L56 40Z" fill="#ffff1a" stroke="#17081f" stroke-width="5"/>
+<path d="M68 38L46 68H60L54 92L80 58H65Z" fill="#7a1fc0" stroke="#17081f" stroke-width="3"/>
+</g>
+</g>
+</svg>
