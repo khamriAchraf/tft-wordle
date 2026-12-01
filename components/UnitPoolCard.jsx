@@ -61,11 +61,18 @@ export default function UnitPoolCard({ unit }) {
       )}/hud/tft15_${formatUnitName(unit.name)}_square.tft_set15.png`;
       return url;
     }
-    if (setKey === "16" || setKey === "19") {
+    if (setKey === "16") {
       let url = `/images/units/squares/TFT${setKey}_${unit.name
         .replace(" ", "")
         .replace(" ", "")
         .replace("'", "")}.TFT_Set${setKey}.webp`;
+      return url;
+    }
+    if (setKey === "19") {
+      let url = `/images/units/squares/TFT${setKey}_${unit.id
+        .replace(" ", "")
+        .replace(" ", "")
+        .replace("'", "")}19.TFT_Set${setKey}.webp`;
       return url;
     }
     return `https://raw.communitydragon.org/${

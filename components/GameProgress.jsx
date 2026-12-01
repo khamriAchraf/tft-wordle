@@ -12,7 +12,7 @@ import remixStyles from "@/styles/GameProgress.module.css";
 import cyberStyles from "@/styles/cybercity/GameProgress.module.css";
 import koStyles from "@/styles/ko-coliseum/GameProgress.module.css";
 import llStyles from "@/styles/lore-and-legends/GameProgress.module.css";
-import ptStyles from "@/styles/prismatic-tour/BoardUnitCard.module.css";
+import ptStyles from "@/styles/prismatic-tour/GameProgress.module.css";
 
 const tierOrder = {
   prismatic: 0,

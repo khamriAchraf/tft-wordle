@@ -1,0 +1,75 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient y2="1" x2="1" y1="0" x1="0" id="svg_1">
+   <stop stop-color="#fff0b8" offset="0"/>
+   <stop stop-color="#d3a64e" offset="0.5"/>
+   <stop stop-color="#8a5a22" offset="1"/>
+  </linearGradient>
+  <radialGradient r="0.65" cy="0.5" cx="0.5" id="svg_3">
+   <stop stop-color="#d9cfae" offset="0"/>
+   <stop stop-color="#a99970" offset="1"/>
+  </radialGradient>
+  <linearGradient y2="0" x2="1" y1="0" x1="0" id="svg_2">
+   <stop stop-opacity="0" stop-color="#5a3c14" offset="0"/>
+   <stop stop-opacity="0.32" stop-color="#5a3c14" offset="0.5"/>
+   <stop stop-opacity="0" stop-color="#5a3c14" offset="1"/>
+  </linearGradient>
+ </defs>
+ <g>
+  <title>Layer 1</title>
+  <rect stroke-width="3" stroke="#c9a45c" fill="#0b1b52" rx="7" height="156" width="316" y="222" x="242" id="svg_5"/>
+  <path stroke-width="1.2" stroke="#7d5c2c" fill="url(#svg_3)" d="m252,232q74,-6 148,2q74,-8 148,-2l-2,40l3,38l-2,58q-75,-6 -147,3q-72,-9 -148,-3l2,-38l-3,-36l2,-30l-1,-32z" id="svg_6"/>
+  <rect opacity="0.7" fill="url(#svg_2)" height="136" width="40" y="233" x="380" id="svg_7"/>
+  <g stroke-width="1.2" stroke-opacity="0.28" stroke="#7d5c2c" id="svg_8">
+   <path d="m268,268l64,0m136,0l64,0" id="svg_9"/>
+   <path d="m268,284l64,0m136,0l64,0" id="svg_10"/>
+   <path d="m268,300l64,0m136,0l64,0" id="svg_11"/>
+   <path d="m268,316l64,0m136,0l64,0" id="svg_12"/>
+   <path d="m268,332l64,0m136,0l64,0" id="svg_13"/>
+  </g>
+  <g opacity="0.22" fill="#7d5c2c" id="svg_14">
+   <circle r="0.9" cy="298" cx="445" id="svg_15"/>
+   <circle r="0.89999" cy="267" cx="473" id="svg_16"/>
+   <circle r="1.09999" cy="347" cx="469" id="svg_17"/>
+   <circle r="1.09999" cy="268" cx="392" id="svg_18"/>
+   <circle r="0.8" cy="275" cx="265" id="svg_19"/>
+   <circle r="0.59999" cy="323" cx="431" id="svg_20"/>
+   <circle r="1.2" cy="240" cx="418" id="svg_21"/>
+   <circle r="1.3" cy="240" cx="389" id="svg_22"/>
+   <circle r="0.89999" cy="297" cx="274" id="svg_23"/>
+   <circle r="1.2" cy="266" cx="411" id="svg_24"/>
+   <circle r="0.89999" cy="271" cx="445" id="svg_25"/>
+   <circle r="0.89999" cy="282" cx="304" id="svg_26"/>
+   <circle r="0.7" cy="320" cx="524" id="svg_27"/>
+   <circle r="0.5" cy="312" cx="410" id="svg_28"/>
+   <circle r="1.39999" cy="344" cx="302" id="svg_29"/>
+   <circle r="0.8" cy="304" cx="263" id="svg_30"/>
+   <circle r="0.8" cy="257" cx="510" id="svg_31"/>
+   <circle r="0.9" cy="296" cx="422" id="svg_32"/>
+   <circle r="0.9" cy="327" cx="344" id="svg_33"/>
+   <circle r="1.3" cy="294" cx="266" id="svg_34"/>
+   <circle r="1.3" cy="239" cx="511" id="svg_35"/>
+   <circle r="1.2" cy="327" cx="503" id="svg_36"/>
+  </g>
+  <ellipse opacity="0.92" fill="#d9cfae" ry="38" rx="38" cy="300" cx="400" id="svg_37"/>
+  <circle stroke-width="1.5" stroke-opacity="0.6" stroke="#8a6a38" fill="none" r="31" cy="300" cx="400" id="svg_38"/>
+  <path stroke="#3a240c" fill="url(#svg_1)" d="m243,223l31,0q-8,5 -16,9q-6,6 -8,14q-4,-6 -7,6l0,-29z" id="svg_39"/>
+  <g transform="matrix(-1, 0, 0, 1, 320, 0)" id="svg_40">
+   <path stroke="#3a240c" fill="url(#svg_1)" d="m-237,223l31,0q-8,5 -16,9q-6,6 -8,14q-4,-6 -7,6l0,-29z" id="svg_41"/>
+  </g>
+  <g transform="matrix(1, 0, 0, -1, 0, 160)" id="svg_42">
+   <path stroke="#3a240c" fill="url(#svg_1)" d="m243,-217l31,0q-8,5 -16,9q-6,6 -8,14q-4,-6 -7,6l0,-29z" id="svg_43"/>
+  </g>
+  <g transform="matrix(-1, 0, 0, -1, 320, 160)" id="svg_44">
+   <path stroke="#3a240c" fill="url(#svg_1)" d="m-237,-217l31,0q-8,5 -16,9q-6,6 -8,14q-4,-6 -7,6l0,-29z" id="svg_45"/>
+  </g>
+  <path stroke="#3a240c" fill="url(#svg_1)" d="m400,222l11,7l0,10l-11,7l-11,-7l0,-10l11,-7z" id="svg_46"/>
+  <path fill="#2f9be8" d="m400,228l6,3.5l0,5.5l-6,3.5l-6,-3.5l0,-5.5l6,-3.5z" id="svg_47"/>
+  <path opacity="0.35" fill="#fff" d="m400,226l2,6l6,2l-6,2l-2,6l-2,-6l-6,-2l6,-2l2,-6z" id="svg_48"/>
+  <g id="svg_49">
+   <path transform="rotate(29.5148, 530.768, 348.435)" id="svg_55" d="m504.7678,342.58941l25.99996,-18.91637l26.00002,18.91637l-9.93108,30.60746l-32.13779,0l-9.93111,-30.60746z" stroke-width="2" stroke="#e8cf8a" fill="#1f5fb8"/>
+   <circle stroke-width="1.2" stroke="#e8cf8a" fill="none" r="14" cy="351" cx="530" id="svg_51"/>
+   <path stroke-linejoin="round" stroke-linecap="round" stroke-width="4" stroke="#fff3cc" fill="none" d="m523,351l5,5l10,-10" id="svg_52"/>
+  </g>
+ </g>
+</svg>

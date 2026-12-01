@@ -1,7 +1,150 @@
 .main {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  width: 100%;
   height: 100vh;
-  overflow-y: auto;
-  padding: 2rem;
+  height: 100dvh;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 64px clamp(12px, 4vw, 48px) 20px;
   color: #fff;
   background: transparent;
+}
+
+.previousButton,
+.muteButton {
+  position: fixed;
+  z-index: 20;
+  top: 16px;
+}
+
+.previousButton {
+  left: 16px;
+}
+
+.muteButton {
+  right: 16px;
+}
+
+.heading {
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: center;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 80%);
+}
+
+.levelGrid {
+  display: grid;
+  width: min(100%, 190vh);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 14px);
+  align-content: center;
+  margin: auto;
+}
+
+.levelSlot {
+  min-width: 0;
+  aspect-ratio: 2 / 1;
+}
+
+.carouselControls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.carouselControls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.pageIndicator {
+  min-width: 3.5rem;
+  color: inherit;
+  text-align: center;
+  text-shadow: 0 2px 5px #000;
+}
+
+.levelCard {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+.levelCard::before,
+.levelCard::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  content: "";
+  pointer-events: none;
+}
+
+.levelCard::before {
+  background-image: var(--level-card-background);
+}
+
+.levelCard::after {
+  background-image: var(--level-card-hover-background);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.levelCard > span {
+  position: relative;
+  z-index: 1;
+}
+
+.levelCard:not(.levelCardCompleted):hover::after,
+.levelCard:not(.levelCardCompleted):focus-visible::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .levelCard::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .main {
+    padding: 60px 8px 12px;
+  }
+
+  .previousButton {
+    left: 8px;
+  }
+
+  .muteButton {
+    right: 8px;
+  }
+
+  .levelGrid {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .carouselControls {
+    gap: 10px;
+    margin-top: 10px;
+  }
 }

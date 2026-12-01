@@ -3,9 +3,13 @@ import React from "react";
 import { traits as traitsRemix } from "../data/remix-rumble/traits";
 import { traits as traitsCyber } from "../data/cybercity/traits";
 import { traits as traitsKo } from "../data/ko-coliseum/traits";
+import traitsLl from "../data/lore-and-legends/traits";
+import traitsPt from "../data/prismatic-tour/traits";
 import stylesKo from "@/styles/ko-coliseum/TraitProgress.module.css";
 import stylesRemix from "@/styles/TraitProgress.module.css";
 import stylesCyber from "@/styles/cybercity/TraitProgress.module.css";
+import stylesLl from "@/styles/lore-and-legends/TraitProgress.module.css";
+import stylesPt from "@/styles/prismatic-tour/TraitProgress.module.css";
 import { Slider } from "@mantine/core";
 
 export default function TraitProgress({
@@ -21,6 +25,10 @@ export default function TraitProgress({
     styles = stylesCyber;
   } else if (setKey === "15") {
     styles = stylesKo;
+  } else if (setKey === "16") {
+    styles = stylesLl;
+  } else if (setKey === "19") {
+    styles = stylesPt;
   } else {
     styles = stylesRemix;
   }
@@ -29,6 +37,10 @@ export default function TraitProgress({
     traitData = traitsCyber;
   } else if (setKey === "15") {
     traitData = traitsKo;
+  } else if (setKey === "16") {
+    traitData = traitsLl;
+  } else if (setKey === "19") {
+    traitData = traitsPt;
   } else {
     traitData = traitsRemix;
   }
@@ -42,7 +54,10 @@ export default function TraitProgress({
     if (target >= bp) tierIndex = idx;
   });
   const tierName = tierIndex >= 0 ? tiers[tierIndex] : "inactive";
-  const bgUrl = `/images/traits/${tierName}${setKey==="15"? "15" : ""}.png`;
+  const bgUrl =
+    ["16", "19"].includes(setKey) && tierName !== "inactive"
+      ? `/images/${tierName}.avif`
+      : `/images/traits/${tierName}${setKey === "15" ? "15" : ""}.png`;
   // Generate marks for every step 1..target
   const marks = Array.from({ length: target }, (_, i) => ({
     value: i + 1,

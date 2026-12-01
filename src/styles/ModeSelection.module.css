@@ -5,15 +5,41 @@
   flex-direction: column;
   overflow: hidden;
   padding: 3vh 3vw 4vh;
-  background-color: #000;
-  background-image:
-    linear-gradient(rgb(0 0 0 / 42%), rgb(0 0 0 / 42%)),
-    var(--selection-background);
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
   color: #f3e8d5;
+}
+
+.page::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: rgb(0 0 0 / 20%);
+  content: "";
+  pointer-events: none;
+}
+
+.backgroundLayer {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.previousButton,
+.muteButton {
+  position: fixed;
+  z-index: 20;
+  top: 16px;
+}
+
+.previousButton {
+  left: 16px;
+}
+
+.muteButton {
+  right: 16px;
 }
 
 .heading {
@@ -54,9 +80,9 @@
 .artwork {
   position: relative;
   display: block;
-  width: 145%;
-  max-width: 560px;
-  aspect-ratio: 1;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 3 / 4;
   flex: 0 0 auto;
   transform: scale(0.9);
   transition: transform 180ms ease, filter 180ms ease;
@@ -75,22 +101,22 @@
 }
 
 .set14Card {
-  --mode-icon-top: 14%;
-  --mode-icon-left: 52%;
+  --mode-icon-top: 15%;
+  --mode-icon-left: 50%;
   --mode-icon-width: 30%;
-  --mode-name-top: 53%;
-  --mode-name-left: 52%;
+  --mode-name-top: 55%;
+  --mode-name-left: 50%;
   --mode-name-width: 62%;
   --description-top: 65%;
-  --description-left: 52%;
-  --description-width: 52%;
+  --description-left: 50%;
+  --description-width: 56%;
 }
 
 .set15Card {
-  --mode-icon-top: 13%;
-  --mode-icon-left: 50%;
+  --mode-icon-top: 21%;
+  --mode-icon-left: 52%;
   --mode-icon-width: 30%;
-  --mode-name-top: 50%;
+  --mode-name-top: 53%;
   --mode-name-left: 50%;
   --mode-name-width: 62%;
   --description-top: 65%;
@@ -99,13 +125,13 @@
 }
 
 .set16Card {
-  --mode-icon-top: 11%;
+  --mode-icon-top: 20%;
   --mode-icon-left: 50%;
   --mode-icon-width: 30%;
-  --mode-name-top: 50%;
+  --mode-name-top: 58%;
   --mode-name-left: 50%;
   --mode-name-width: 62%;
-  --description-top: 65%;
+  --description-top: 68%;
   --description-left: 50%;
   --description-width: 52%;
 }
@@ -124,6 +150,13 @@
 
 .cardBackground {
   object-fit: contain;
+  transition: opacity 180ms ease;
+}
+
+.cardHoverBackground {
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 180ms ease;
 }
 
 .modeIcon {
@@ -172,6 +205,16 @@
   filter: brightness(1.12);
 }
 
+.card:hover .cardBackground,
+.card:focus-visible .cardBackground {
+  opacity: 0;
+}
+
+.card:hover .cardHoverBackground,
+.card:focus-visible .cardHoverBackground {
+  opacity: 1;
+}
+
 .card:focus-visible {
   outline: none;
 }
@@ -193,6 +236,19 @@
     font-size: 32px;
   }
 
+  .previousButton,
+  .muteButton {
+    top: 12px;
+  }
+
+  .previousButton {
+    left: 12px;
+  }
+
+  .muteButton {
+    right: 12px;
+  }
+
   .modeCards {
     flex: none;
     grid-template-columns: minmax(0, 1fr);
@@ -205,7 +261,7 @@
   }
 
   .artwork {
-    width: min(120%, 440px);
+    width: min(75vw, 320px);
   }
 
   .modeName {
